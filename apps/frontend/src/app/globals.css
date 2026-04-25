@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+
+  --color-canvas: #fbfcfa;
+  --color-surface: #ffffff;
+  --color-ink: #15211a;
+  --color-ink-soft: #5d6a64;
+  --color-moss: #3f6f4a;
+  --color-leaf: #6d9f71;
+  --color-mist: #f2f5ef;
+  --color-clay: #d57a4f;
+  --color-sun: #f0c76e;
+
+  --radius-panel: 1.75rem;
+  --radius-field: 1rem;
+  --radius-pill: 999px;
+
+  --shadow-panel: 0 24px 60px -32px rgb(21 33 26 / 0.28);
+  --shadow-elevated: 0 32px 80px -36px rgb(21 33 26 / 0.38);
+}
+
+@utility canvas-app {
+  background-image:
+    radial-gradient(
+      circle at top,
+      color-mix(in oklab, var(--color-leaf) 18%, transparent) 0%,
+      transparent 42%
+    ),
+    linear-gradient(180deg, var(--color-mist) 0%, white 100%);
+}
+
+@utility canvas-auth {
+  background-image:
+    radial-gradient(
+      circle at top,
+      color-mix(in oklab, var(--color-clay) 16%, transparent) 0%,
+      transparent 30%
+    ),
+    linear-gradient(180deg, var(--color-mist) 0%, white 100%);
+}
+
+@utility label-overline {
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-leaf) 25%, white);
+    color: var(--color-ink);
+  }
+
+  a {
+    color: var(--color-moss);
+    transition: color 150ms ease;
+  }
+
+  a:hover {
+    color: var(--color-ink);
+  }
+
+  button {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
+  }
+}

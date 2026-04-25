@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  FIELD_AGENT
+}
+
+enum FieldStage {
+  PLANTED
+  GROWING
+  READY
+  HARVESTED
+}
+
+model User {
+  id             String        @id @default(uuid())
+  fullName       String
+  email          String        @unique
+  passwordHash   String
+  role           Role
+  assignedFields Field[]       @relation("FieldAssignment")
+  createdFields  Field[]       @relation("FieldCreator")
+  authoredUpdates FieldUpdate[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([email])
+}
+
+model Field {
+  id                  String        @id @default(uuid())
+  name                String
+  location            String
+  cropType            String
+  plantedAt           DateTime
+  expectedHarvestDate DateTime
+  currentStage        FieldStage    @default(PLANTED)
+  assignedAgentId     String?
+  assignedAgent       User?         @relation("FieldAssignment", fields: [assignedAgentId], references: [id], onDelete: SetNull)
+  createdById         String
+  createdBy           User          @relation("FieldCreator", fields: [createdById], references: [id])
+  lastActivityAt      DateTime
+  updates             FieldUpdate[]
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@index([assignedAgentId])
+  @@index([currentStage])
+  @@index([lastActivityAt])
+}
+
+model FieldUpdate {
+  id        String      @id @default(uuid())
+  fieldId   String
+  field     Field       @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User        @relation(fields: [authorId], references: [id])
+  note      String
+  stage     FieldStage?
+  createdAt DateTime    @default(now())
+
+  @@index([fieldId, createdAt])
+}

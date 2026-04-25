@@ -1,0 +1,16 @@
+{
+  "name": "smart-season",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.19.0",
+  "scripts": {
+    "dev:frontend": "pnpm --filter @smartseason/frontend dev",
+    "dev:backend": "pnpm --filter @smartseason/backend dev",
+    "build": "pnpm --filter @smartseason/backend build && pnpm --filter @smartseason/frontend build",
+    "test": "pnpm --filter @smartseason/backend test && pnpm --filter @smartseason/frontend test",
+    "type-check": "pnpm --filter @smartseason/backend type-check && pnpm --filter @smartseason/frontend type-check",
+    "db:generate": "pnpm --filter @smartseason/backend prisma:generate",
+    "db:migrate": "pnpm --filter @smartseason/backend prisma:migrate",
+    "db:seed": "pnpm --filter @smartseason/backend prisma:seed"
+  }
+}
