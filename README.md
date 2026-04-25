@@ -456,3 +456,11 @@ This is safer and closer to production practice, but it introduces CORS and cred
 ### One assignee over many assignees
 
 This limits flexibility slightly, but it makes ownership, permissions, and dashboards much clearer.
+
+## Live Deployment
+
+- Frontend (Vercel): https://smart-season-flame.vercel.app
+- Backend API: http://74.208.197.163:8002
+
+Note:
+The backend is deployed on a VPS using a public IP. A domain and HTTPS can be configured if required.
