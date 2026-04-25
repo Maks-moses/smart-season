@@ -2,7 +2,8 @@
 
 SmartSeason is a technical assessment project for monitoring agricultural fields with clear ownership, lifecycle tracking, and explainable status logic.
 
-The goal is not to over-engineer the system. The goal is to build something small, clean, and realistic enough to defend in an interview.
+The goal is not to over-engineer the system. The goal is to design a clean system, implement core business logic
+and build a usable interface.
 
 ## Stack
 
